@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block body %}
+<h2>Update Todo</h2>
+<form action="" method="POST">
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input type="text" class="form-control" name="title" value="{{ todo.title }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <input type="text" class="form-control" name="desc" value="{{ todo.desc }}" required>
+  </div>
+  <button type="submit" class="btn btn-success">Update</button>
+</form>
+{% endblock %}

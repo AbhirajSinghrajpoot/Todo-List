@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block body %}
+<h2>Current List: {{ list_name }}</h2>
+
+<!-- Add Todo Form -->
+<form action="" method="POST">
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input type="text" class="form-control" name="title" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <input type="text" class="form-control" name="desc" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Add Todo</button>
+</form>
+
+<!-- Todos Table -->
+<h3 class="mt-4">Todos</h3>
+{% if todos|length == 0 %}
+<div class="alert alert-dark">No todos yet.</div>
+{% else %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Created</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for todo in todos %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ todo.title }}</td>
+      <td>{{ todo.desc }}</td>
+      <td>{{ todo.date_created.strftime('%d-%m-%Y %H:%M') }}</td>
+      <td>
+        <a href="{{ url_for('update', todo_id=todo.id) }}" class="btn btn-success btn-sm mx-1">Update</a>
+        <a href="{{ url_for('delete', todo_id=todo.id) }}" class="btn btn-danger btn-sm mx-1">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<!-- Switch Lists -->
+<h4 class="mt-4">All Lists:</h4>
+<ul class="list-group">
+  {% for lst in all_lists %}
+  <li class="list-group-item {% if lst.id == current_list.id %}active{% endif %}">
+    <a href="{{ url_for('view_list', list_id=lst.id) }}" class="text-decoration-none {% if lst.id == current_list.id %}text-white{% endif %}">{{ lst.name }}</a>
+    ({{ lst.todos|length }} todos)
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
